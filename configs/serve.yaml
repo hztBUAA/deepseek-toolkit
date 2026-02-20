@@ -1,0 +1,30 @@
+# Model Serving Configuration
+# Usage: deepseek serve --config configs/serve.yaml
+
+# Model
+model_name: deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
+
+# Backend: vllm, transformers, or llamacpp
+backend: vllm
+
+# Quantization: none, int4, int8, awq, gptq
+quantize: none
+
+# Server
+host: "0.0.0.0"
+port: 8000
+
+# vLLM options
+max_model_len: 4096
+gpu_memory_utilization: 0.9
+tensor_parallel_size: 1
+max_num_seqs: 256
+dtype: auto
+enforce_eager: false
+
+# llama.cpp options (used when backend=llamacpp)
+n_ctx: 4096
+n_gpu_layers: -1  # -1 means offload all layers to GPU
+
+# Authentication (optional)
+# api_key: your-secret-key

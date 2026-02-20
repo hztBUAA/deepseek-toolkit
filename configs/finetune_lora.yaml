@@ -1,0 +1,43 @@
+# LoRA Fine-tuning Configuration
+# Usage: deepseek finetune --data train.jsonl --config configs/finetune_lora.yaml
+
+# Model
+model_name: deepseek-ai/DeepSeek-V2.5
+method: lora
+
+# Training
+epochs: 3
+batch_size: 4
+learning_rate: 2.0e-4
+weight_decay: 0.01
+warmup_ratio: 0.03
+max_length: 2048
+gradient_accumulation_steps: 4
+gradient_checkpointing: true
+
+# LoRA
+lora_rank: 64
+lora_alpha: 128
+lora_dropout: 0.05
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+
+# Saving
+save_steps: 100
+logging_steps: 10
+eval_steps: 100
+output_dir: ./output/lora
+
+# Evaluation
+eval_ratio: 0.05
+
+# System
+bf16: true
+fp16: false
+seed: 42
